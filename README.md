@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🩺 AI Chief of Staff
 
-## Getting Started
+An autonomous, multi-modal **AI Chief of Staff** built for busy medical doctors and executives managing multiple high-stakes side projects simultaneously.
 
-First, run the development server:
+Powered by **Next.js 16**, **Gemini AI**, and **Google OAuth2 / Gmail API**.
 
+---
+
+## ✨ Features
+
+- 📧 **Autonomous Email Triage**: Automatically categorizes incoming communications into Urgent Patient Care (e.g. abnormal lab alerts), Important Deadlines (trials/investments), and Low-priority items.
+- 🤖 **Context-Aware AI Assistant**: Powered by Gemini AI with deep medical workflow understanding, providing executive morning briefings, suggested next actions, and auto-drafted responses.
+- 📋 **Automated Task Extraction**: Intelligently extracts action items from communications and synchronizes them directly onto project tracking boards with 1-click approval.
+- 📁 **Multi-Project Management**: Tracks clinical operations, clinical research trials, angel investment due diligence, and podcast/media schedules in one centralized executive dashboard.
+- 🔐 **Google OAuth2 & Live Gmail**: Direct integration with Google Cloud OAuth2 with graceful fallback to realistic simulated data.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack)
+- **AI Engine**: Google Generative AI (Gemini Flash)
+- **Email & Auth**: Google APIs (`googleapis`, OAuth2)
+- **Icons**: Lucide React
+- **Styling**: Modern Glassmorphism Dark Theme (Vanilla CSS)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Shashank4355/AI-Cheif-of-Staff.git
+cd AI-Cheif-of-Staff
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Setup Environment Variables
+Create a `.env.local` file in the root directory:
+```env
+# Gemini API Key (from Google AI Studio)
+GEMINI_API_KEY=your_gemini_api_key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Google OAuth2 Credentials (from Google Cloud Console)
+GMAIL_CLIENT_ID=your_client_id.apps.googleusercontent.com
+GMAIL_CLIENT_SECRET=your_client_secret
+GMAIL_REDIRECT_URI=http://localhost:3000/api/auth/callback
 
-## Learn More
+# App Settings
+NEXT_PUBLIC_APP_NAME=AI Chief of Staff
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Run Locally
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🌐 Deploy to Vercel
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import this repository into [Vercel](https://vercel.com).
+2. Add your environment variables (`GEMINI_API_KEY`, `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REDIRECT_URI`) in the Vercel project settings.
+3. Add your Vercel callback URL (`https://your-domain.vercel.app/api/auth/callback`) to your Google Cloud Console Authorized Redirect URIs.
